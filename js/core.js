@@ -866,6 +866,11 @@ if (window.StartDesk) {
   function setupWidgets() {
     const collapsedState = readJson(COLLAPSE_KEY);
     const hiddenState = readJson(HIDDEN_KEY);
+    // Retire the old calendar-on default once, preserving subsequent manual choices.
+    if (!hiddenState.calendarDefaultOffApplied) {
+      hiddenState.calendar = true;
+      hiddenState.calendarDefaultOffApplied = true;
+    }
 
     ['news', 'chat', 'calendar'].forEach((widgetId) => {
       if (typeof hiddenState[widgetId] !== 'boolean') {
@@ -1155,7 +1160,7 @@ if (window.StartDesk) {
             profile: 'work',
             density: 'dashboard',
             focus: false,
-            widgets: { calendar: true, news: false, chat: false }
+            widgets: { news: false, chat: false }
           };
         }
         if (hour >= 10 && hour < 18) {
@@ -1165,7 +1170,7 @@ if (window.StartDesk) {
             profile: 'work',
             density: 'cozy',
             focus: false,
-            widgets: { calendar: true, news: false, chat: false }
+            widgets: { news: false, chat: false }
           };
         }
         return {
@@ -1174,7 +1179,7 @@ if (window.StartDesk) {
           profile: 'personal',
           density: 'cozy',
           focus: false,
-          widgets: { calendar: true, news: true, chat: false }
+          widgets: { news: true, chat: false }
         };
       }
 
@@ -1221,7 +1226,7 @@ if (window.StartDesk) {
         else document.body.classList.remove('focus-mode');
 
         setDensityNormal();
-        ['calendar', 'news', 'chat'].forEach(widget => setWidgetVisible(widget, true));
+        ['news', 'chat'].forEach(widget => setWidgetVisible(widget, true));
         localStorage.setItem(LAST_BUCKET_KEY, 'manual-full');
         updateAutoUi(getBucket());
         if (notify) toast('Mode auto coupé · page complète');
