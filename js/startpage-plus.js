@@ -328,7 +328,8 @@
       tile.classList.toggle('profile-hidden', shouldHide);
     });
 
-    ['news', 'chat', 'calendar'].forEach(widget => {
+    // Calendar visibility is controlled independently in Settings.
+    ['news', 'chat'].forEach(widget => {
       const shouldHide = Array.isArray(profile.hiddenWidgets) && profile.hiddenWidgets.includes(widget);
       const shouldShow = profileId === 'full' || (Array.isArray(profile.showWidgets) && profile.showWidgets.includes(widget));
       if (shouldHide) setWidgetVisible(widget, false);
