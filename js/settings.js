@@ -197,7 +197,6 @@
     writeJson(HIDDEN_KEY, hiddenState);
     if (widgetId === 'news') localStorage.setItem('showNews', hidden ? 'false' : 'true');
     if (widgetId === 'chat') localStorage.setItem('showChat', hidden ? 'false' : 'true');
-    if (widgetId === 'calendar') localStorage.setItem('calendarHidden', hidden ? '1' : '0');
   }
 
   function applyHiddenState(widgetId, hidden) {
@@ -212,18 +211,16 @@
 
     if (widgetId === 'news') localStorage.setItem('showNews', hidden ? 'false' : 'true');
     if (widgetId === 'chat') localStorage.setItem('showChat', hidden ? 'false' : 'true');
-    if (widgetId === 'calendar') localStorage.setItem('calendarHidden', hidden ? '1' : '0');
   }
 
   function setupWidgets() {
     const collapsedState = readJson(COLLAPSE_KEY);
     const hiddenState = readJson(HIDDEN_KEY);
 
-    ['news', 'chat', 'calendar'].forEach((widgetId) => {
+    ['news', 'chat'].forEach((widgetId) => {
       if (typeof hiddenState[widgetId] !== 'boolean') {
         if (widgetId === 'news') hiddenState.news = localStorage.getItem('showNews') === 'false';
         if (widgetId === 'chat') hiddenState.chat = localStorage.getItem('showChat') === 'false';
-        if (widgetId === 'calendar') hiddenState.calendar = localStorage.getItem('calendarHidden') === '1';
       }
     });
     writeJson(HIDDEN_KEY, hiddenState);
@@ -262,7 +259,7 @@
       });
     });
 
-    ['news', 'chat', 'calendar'].forEach((widgetId) => {
+    ['news', 'chat'].forEach((widgetId) => {
       const toggle = getPanelToggle(widgetId);
       if (!toggle) return;
       toggle.checked = !hiddenState[widgetId];
@@ -278,7 +275,7 @@
     });
 
     const syncFromBodyClasses = () => {
-      ['news', 'chat', 'calendar'].forEach((widgetId) => {
+      ['news', 'chat'].forEach((widgetId) => {
         const hidden = document.body.classList.contains(`${widgetId}-hidden`);
         if (hiddenState[widgetId] === hidden) return;
         persistWidgetVisibility(widgetId, hidden, hiddenState);

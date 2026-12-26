@@ -3,7 +3,6 @@
       'js/weather.js',
       'js/news.js',
       'js/chat.js',
-      'js/calendar.js',
       'js/dashboard.js'
     ];
     const MODULE_RETRY_DELAYS_MS = [700, 1800];
@@ -91,10 +90,6 @@
       const showNews = localStorage.getItem('showNews') !== 'false';
       if (showNews && typeof loadNews === 'function' && !window.__newsLoaded) loadNews();
 
-      const showCalendar = localStorage.getItem('calendarHidden') !== '1';
-      if (showCalendar && typeof window.loadCalendarEvents === 'function') {
-        window.loadCalendarEvents();
-      }
     }
 
     window.StartDeskLoadSecondary = loadSecondaryData;
@@ -178,7 +173,7 @@
             profile: 'work',
             density: 'dashboard',
             focus: false,
-            widgets: { calendar: true, news: false, chat: false }
+            widgets: { news: false, chat: false }
           };
         }
         if (hour >= 10 && hour < 18) {
@@ -188,7 +183,7 @@
             profile: 'work',
             density: 'cozy',
             focus: false,
-            widgets: { calendar: true, news: false, chat: false }
+            widgets: { news: false, chat: false }
           };
         }
         return {
@@ -197,7 +192,7 @@
           profile: 'personal',
           density: 'cozy',
           focus: false,
-          widgets: { calendar: true, news: true, chat: false }
+          widgets: { news: true, chat: false }
         };
       }
 
@@ -206,21 +201,13 @@
       }
 
       function setWidgetVisible(widget, visible) {
-        const toggle = widget === 'calendar' ? $('#calendar-toggle') : $(`#${widget}-toggle`);
-        if (widget === 'calendar') {
-          document.body.classList.toggle('calendar-hidden', !visible);
-          localStorage.setItem('calendarHidden', visible ? '0' : '1');
-        } else {
-          document.body.classList.toggle(`${widget}-hidden`, !visible);
-          localStorage.setItem(`show${widget[0].toUpperCase()}${widget.slice(1)}`, visible ? 'true' : 'false');
-        }
+        const toggle = $(`#${widget}-toggle`);
+        document.body.classList.toggle(`${widget}-hidden`, !visible);
+        localStorage.setItem(`show${widget[0].toUpperCase()}${widget.slice(1)}`, visible ? 'true' : 'false');
         if (toggle) toggle.checked = visible;
 
         if (visible && !document.body.classList.contains('focus-mode')) {
           if (widget === 'news' && typeof loadNews === 'function' && !window.__newsLoaded) loadNews();
-          if (widget === 'calendar' && typeof window.loadCalendarEvents === 'function') {
-            window.loadCalendarEvents();
-          }
         }
       }
 
@@ -244,7 +231,7 @@
         else document.body.classList.remove('focus-mode');
 
         setDensityNormal();
-        ['calendar', 'news', 'chat'].forEach(widget => setWidgetVisible(widget, true));
+        ['news', 'chat'].forEach(widget => setWidgetVisible(widget, true));
         localStorage.setItem(LAST_BUCKET_KEY, 'manual-full');
         updateAutoUi(getBucket());
         if (notify) toast('Mode auto coupé · page complète');

@@ -17,21 +17,21 @@ window.STARTPAGE_CONFIG = {
         'Admin Page'
       ],
       hiddenWidgets: ['news', 'chat'],
-      showWidgets: ['calendar']
+      showWidgets: []
     },
     personal: {
       label: 'Perso',
       description: 'Usage personnel : infos, sport, divertissement et IA.',
       visibleCategories: ['Google', 'Divertissement', 'News', 'Sport', 'IA +'],
       hiddenWidgets: ['chat'],
-      showWidgets: ['news', 'calendar']
+      showWidgets: ['news']
     },
     full: {
       label: 'Complet',
       description: 'Tous les modules et tous les favoris.',
       visibleCategories: null,
       hiddenWidgets: [],
-      showWidgets: ['news', 'chat', 'calendar']
+      showWidgets: ['news', 'chat']
     }
   },
 
@@ -53,7 +53,6 @@ window.STARTPAGE_CONFIG = {
     notes: { type: 'internal', value: 'notes', label: 'Ouvrir les notes rapides' },
     stats: { type: 'internal', value: 'stats', label: 'Afficher les statistiques locales des favoris' },
     statistiques: { type: 'internal', value: 'stats', label: 'Afficher les statistiques locales des favoris' },
-    calendrier: { type: 'toggleWidget', widget: 'calendar', label: 'Afficher / masquer le calendrier' },
     agenda: { type: 'bookmark', query: 'Agenda', label: 'Ouvrir Google Agenda' },
     mail: { type: 'bookmark', query: 'Mail', label: 'Ouvrir Gmail' },
     drive: { type: 'bookmark', query: 'Drive', label: 'Ouvrir Drive' },

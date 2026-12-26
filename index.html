@@ -163,14 +163,6 @@
       </div>
 
       <div class="panel-section">
-          <label for="calendar-toggle">Afficher le calendrier</label>
-          <label class="toggle-switch">
-              <input type="checkbox" id="calendar-toggle">
-              <span class="slider"></span>
-          </label>
-      </div>
-
-      <div class="panel-section">
           <label for="edit-mode-toggle">Mode édition</label>
           <label class="toggle-switch">
               <input type="checkbox" id="edit-mode-toggle">
@@ -200,41 +192,6 @@
         <div class="skeleton skeleton-text" style="width: 60%; height: 24px;"></div>
     </section>
     <section id="weather-details" class="card glass weather-details" hidden></section>
-    <section id="calendar-widget" class="card glass widget-shell widget-calendar" data-widget-id="calendar" style="width: min(920px, 94%); margin: .35rem auto 1rem; padding: 1rem 1.1rem 1.05rem;">
-      <div class="widget-toolbar" aria-label="Barre du module Calendrier">
-        <div class="widget-title">Calendrier</div>
-        <div class="widget-window-controls">
-          <span class="light-dot" aria-hidden="true"></span>
-          <span class="light-dot" aria-hidden="true"></span>
-          <button class="widget-close-dot" type="button" data-widget-close="calendar" aria-label="Masquer le module Calendrier" title="Masquer le module"></button>
-        </div>
-      </div>
-      <div class="widget-body">
-        <div class="calendar-header">
-          <button type="button" id="calendar-prev" class="calendar-nav-btn" aria-label="Mois précédent">‹</button>
-          <div id="calendar-month-label" class="calendar-month-label">Calendrier</div>
-          <button type="button" id="calendar-next" class="calendar-nav-btn" aria-label="Mois suivant">›</button>
-        </div>
-
-        <div class="calendar-weekdays" aria-hidden="true">
-          <span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>
-        </div>
-
-        <div id="calendar-grid" class="calendar-grid" aria-live="polite"></div>
-        <div class="calendar-events-block">
-          <div class="calendar-events-header">
-            <div class="calendar-events-title">Agenda</div>
-            <button type="button" id="calendar-reset-selection" class="calendar-reset-btn" hidden>Aujourd’hui</button>
-          </div>
-          <div id="calendar-selected-label" class="calendar-selected-label" hidden></div>
-          <div id="calendar-events" class="calendar-events-list">
-            <div class="calendar-event-empty">Chargement des événements…</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    
     <form id="search-form" class="spotlight glass" action="https://www.startpage.com/sp/search" method="GET" autocomplete="off">
       <button type="button" id="engine-button" class="engine-button" aria-haspopup="listbox" aria-expanded="false" aria-label="Choisir la cible de recherche" title="Startpage">
   <svg class="engine-icon" viewBox="0 0 24 24" aria-hidden="true"><use id="engine-icon-use" href="#i-startpage"></use></svg>

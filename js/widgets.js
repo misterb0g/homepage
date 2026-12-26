@@ -18,7 +18,6 @@
       function getPanelToggle(widgetId) {
         if (widgetId === 'news') return document.getElementById('news-toggle');
         if (widgetId === 'chat') return document.getElementById('chat-toggle');
-        if (widgetId === 'calendar') return document.getElementById('calendar-toggle');
         return null;
       }
 
@@ -78,7 +77,6 @@
 
       const newsToggle = document.getElementById('news-toggle');
       const chatToggle = document.getElementById('chat-toggle');
-      const calendarToggle = document.getElementById('calendar-toggle');
 
       if (newsToggle) {
         newsToggle.checked = !hiddenState.news;
@@ -98,14 +96,6 @@
         });
       }
 
-      if (calendarToggle) {
-        calendarToggle.checked = !hiddenState.calendar;
-        calendarToggle.addEventListener('change', () => {
-          hiddenState.calendar = !calendarToggle.checked;
-          writeState(HIDDEN_KEY, hiddenState);
-          applyHiddenState('calendar', hiddenState.calendar);
-        });
-      }
     })();
 
 

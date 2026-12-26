@@ -227,16 +227,11 @@
   }
 
   function setWidgetVisible(widget, visible) {
-    const key = widget === 'calendar' ? 'calendarHidden' : `show${widget[0].toUpperCase()}${widget.slice(1)}`;
-    const toggle = widget === 'calendar' ? $('#calendar-toggle') : $(`#${widget}-toggle`);
+    const key = `show${widget[0].toUpperCase()}${widget.slice(1)}`;
+    const toggle = $(`#${widget}-toggle`);
 
-    if (widget === 'calendar') {
-      document.body.classList.toggle('calendar-hidden', !visible);
-      try { localStorage.setItem(key, visible ? '0' : '1'); } catch (_) {}
-    } else {
-      document.body.classList.toggle(`${widget}-hidden`, !visible);
-      try { localStorage.setItem(key, visible ? 'true' : 'false'); } catch (_) {}
-    }
+    document.body.classList.toggle(`${widget}-hidden`, !visible);
+    try { localStorage.setItem(key, visible ? 'true' : 'false'); } catch (_) {}
     if (toggle) toggle.checked = visible;
   }
 
@@ -328,7 +323,6 @@
       tile.classList.toggle('profile-hidden', shouldHide);
     });
 
-    // Calendar visibility is controlled independently in Settings.
     ['news', 'chat'].forEach(widget => {
       const shouldHide = Array.isArray(profile.hiddenWidgets) && profile.hiddenWidgets.includes(widget);
       const shouldShow = profileId === 'full' || (Array.isArray(profile.showWidgets) && profile.showWidgets.includes(widget));

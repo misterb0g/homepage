@@ -845,7 +845,6 @@ if (window.StartDesk) {
     writeJson(HIDDEN_KEY, hiddenState);
     if (widgetId === 'news') localStorage.setItem('showNews', hidden ? 'false' : 'true');
     if (widgetId === 'chat') localStorage.setItem('showChat', hidden ? 'false' : 'true');
-    if (widgetId === 'calendar') localStorage.setItem('calendarHidden', hidden ? '1' : '0');
   }
 
   function applyHiddenState(widgetId, hidden) {
@@ -860,23 +859,15 @@ if (window.StartDesk) {
 
     if (widgetId === 'news') localStorage.setItem('showNews', hidden ? 'false' : 'true');
     if (widgetId === 'chat') localStorage.setItem('showChat', hidden ? 'false' : 'true');
-    if (widgetId === 'calendar') localStorage.setItem('calendarHidden', hidden ? '1' : '0');
   }
 
   function setupWidgets() {
     const collapsedState = readJson(COLLAPSE_KEY);
     const hiddenState = readJson(HIDDEN_KEY);
-    // Retire the old calendar-on default once, preserving subsequent manual choices.
-    if (!hiddenState.calendarDefaultOffApplied) {
-      hiddenState.calendar = true;
-      hiddenState.calendarDefaultOffApplied = true;
-    }
-
-    ['news', 'chat', 'calendar'].forEach((widgetId) => {
+    ['news', 'chat'].forEach((widgetId) => {
       if (typeof hiddenState[widgetId] !== 'boolean') {
         if (widgetId === 'news') hiddenState.news = localStorage.getItem('showNews') === 'false';
         if (widgetId === 'chat') hiddenState.chat = localStorage.getItem('showChat') === 'false';
-        if (widgetId === 'calendar') hiddenState.calendar = localStorage.getItem('calendarHidden') === '1';
       }
     });
     writeJson(HIDDEN_KEY, hiddenState);
@@ -915,7 +906,7 @@ if (window.StartDesk) {
       });
     });
 
-    ['news', 'chat', 'calendar'].forEach((widgetId) => {
+    ['news', 'chat'].forEach((widgetId) => {
       const toggle = getPanelToggle(widgetId);
       if (!toggle) return;
       toggle.checked = !hiddenState[widgetId];
@@ -931,7 +922,7 @@ if (window.StartDesk) {
     });
 
     const syncFromBodyClasses = () => {
-      ['news', 'chat', 'calendar'].forEach((widgetId) => {
+      ['news', 'chat'].forEach((widgetId) => {
         const hidden = document.body.classList.contains(`${widgetId}-hidden`);
         if (hiddenState[widgetId] === hidden) return;
         persistWidgetVisibility(widgetId, hidden, hiddenState);
@@ -985,7 +976,6 @@ if (window.StartDesk) {
       'js/weather.js',
       'js/news.js',
       'js/chat.js',
-      'js/calendar.js',
       'js/dashboard.js'
     ];
     const MODULE_RETRY_DELAYS_MS = [700, 1800];
@@ -1073,10 +1063,6 @@ if (window.StartDesk) {
       const showNews = localStorage.getItem('showNews') !== 'false';
       if (showNews && typeof loadNews === 'function' && !window.__newsLoaded) loadNews();
 
-      const showCalendar = localStorage.getItem('calendarHidden') !== '1';
-      if (showCalendar && typeof window.loadCalendarEvents === 'function') {
-        window.loadCalendarEvents();
-      }
     }
 
     window.StartDeskLoadSecondary = loadSecondaryData;
@@ -1188,21 +1174,13 @@ if (window.StartDesk) {
       }
 
       function setWidgetVisible(widget, visible) {
-        const toggle = widget === 'calendar' ? $('#calendar-toggle') : $(`#${widget}-toggle`);
-        if (widget === 'calendar') {
-          document.body.classList.toggle('calendar-hidden', !visible);
-          localStorage.setItem('calendarHidden', visible ? '0' : '1');
-        } else {
-          document.body.classList.toggle(`${widget}-hidden`, !visible);
-          localStorage.setItem(`show${widget[0].toUpperCase()}${widget.slice(1)}`, visible ? 'true' : 'false');
-        }
+        const toggle = $(`#${widget}-toggle`);
+        document.body.classList.toggle(`${widget}-hidden`, !visible);
+        localStorage.setItem(`show${widget[0].toUpperCase()}${widget.slice(1)}`, visible ? 'true' : 'false');
         if (toggle) toggle.checked = visible;
 
         if (visible && !document.body.classList.contains('focus-mode')) {
           if (widget === 'news' && typeof loadNews === 'function' && !window.__newsLoaded) loadNews();
-          if (widget === 'calendar' && typeof window.loadCalendarEvents === 'function') {
-            window.loadCalendarEvents();
-          }
         }
       }
 
@@ -1529,26 +1507,6 @@ if (window.StartDesk) {
     }
   }
 
-  function showWidget(widgetId) {
-    setFocus(false);
-    if (widgetId === 'calendar') {
-      document.body.classList.remove('calendar-hidden');
-      try { localStorage.setItem('calendarHidden', '0'); } catch (_) {}
-    } else {
-      document.body.classList.remove(`${widgetId}-hidden`);
-      try { localStorage.setItem(`show${widgetId[0].toUpperCase()}${widgetId.slice(1)}`, 'true'); } catch (_) {}
-    }
-    const widget = document.querySelector(`[data-widget-id="${widgetId}"]`);
-    if (widget) {
-      widget.style.display = '';
-      widget.hidden = false;
-      widget.classList.remove('is-collapsed');
-      setTimeout(() => widget.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
-    }
-    const toggle = document.getElementById(`${widgetId}-toggle`);
-    if (toggle) toggle.checked = true;
-  }
-
   function createNotesPanel() {
     if ($('.start-desk-panel')) return $('.start-desk-panel');
     const panel = document.createElement('section');
@@ -1786,7 +1744,7 @@ if (window.StartDesk) {
       if (action === 'silex') applyProfile('silex');
       if (action === 'personal') applyProfile('personal');
       if (action === 'apps') applyProfile('full');
-      if (action === 'agenda') showWidget('calendar');
+      if (action === 'agenda') openUrl(findBookmarkLink('Agenda')?.url || 'https://calendar.google.com');
       if (action === 'notes') toggleNotes();
       if (action === 'stats') toggleStats();
     });

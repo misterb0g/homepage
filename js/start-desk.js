@@ -144,26 +144,6 @@
     }
   }
 
-  function showWidget(widgetId) {
-    setFocus(false);
-    if (widgetId === 'calendar') {
-      document.body.classList.remove('calendar-hidden');
-      try { localStorage.setItem('calendarHidden', '0'); } catch (_) {}
-    } else {
-      document.body.classList.remove(`${widgetId}-hidden`);
-      try { localStorage.setItem(`show${widgetId[0].toUpperCase()}${widgetId.slice(1)}`, 'true'); } catch (_) {}
-    }
-    const widget = document.querySelector(`[data-widget-id="${widgetId}"]`);
-    if (widget) {
-      widget.style.display = '';
-      widget.hidden = false;
-      widget.classList.remove('is-collapsed');
-      setTimeout(() => widget.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
-    }
-    const toggle = document.getElementById(`${widgetId}-toggle`);
-    if (toggle) toggle.checked = true;
-  }
-
   function createNotesPanel() {
     if ($('.start-desk-panel')) return $('.start-desk-panel');
     const panel = document.createElement('section');
@@ -347,7 +327,7 @@
       if (action === 'silex') applyProfile('silex');
       if (action === 'personal') applyProfile('personal');
       if (action === 'apps') applyProfile('full');
-      if (action === 'agenda') showWidget('calendar');
+      if (action === 'agenda') openUrl(findBookmarkLink('Agenda')?.url || 'https://calendar.google.com');
       if (action === 'notes') toggleNotes();
       if (action === 'stats') toggleStats();
     });
